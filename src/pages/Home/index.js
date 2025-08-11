@@ -15,7 +15,7 @@ function Home() {
   const [redirectToGestao, setRedirectToGestao] = useState(false);
   
   // Senha correta (em produção, você deve usar algo mais seguro)
-  const CORRECT_PASSWORD = "admin123";
+  const CORRECT_PASSWORD = "sms2025ana";
 
   const handleGestaoClick = (e) => {
     e.preventDefault(); // Previne o comportamento padrão do link
