@@ -1,58 +1,68 @@
-
 import React, { useState, useEffect } from "react";
 import { FaInstagram, FaWhatsapp, FaHistory, FaInfoCircle, FaCarSide } from "react-icons/fa";
 import { SiAwssecretsmanager } from "react-icons/si";
-import { useNavigate } from "react-router-dom";
-import "./Home.css";
 import Header from "../../components/Header";
+import "./Home.css";
+import Modal from 'react-modal';
+
+// Configuração do modal para acessibilidade
+Modal.setAppElement('#root');
 
 function Home() {
-  const navigate = useNavigate();
-  const [message, setMessage] = useState({ type: "", text: "" });
-  const [showModal, setShowModal] = useState(false);
-  const [senha, setSenha] = useState("");
+  const [message, setMessage] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [password, setPassword] = useState("");
+  const [redirectToGestao, setRedirectToGestao] = useState(false);
+  
+  // Senha correta (em produção, você deve usar algo mais seguro)
+  const CORRECT_PASSWORD = "admin123";
 
-  const verificarSenha = () => { 
-    setShowModal(true);
+  const handleGestaoClick = (e) => {
+    e.preventDefault(); // Previne o comportamento padrão do link
+    setIsModalOpen(true);
   };
 
-  const handleConfirmSenha = () => {
-    const senhaCorreta = "sms2025ana";
-    if (senha === senhaCorreta) {
-      setMessage({ type: "success", text: "Acesso concedido! Redirecionando..." });
-      setTimeout(() => navigate("/gestao"), 1500);
+  const handlePasswordSubmit = (e) => {
+    e.preventDefault();
+    if (password === CORRECT_PASSWORD) {
+      setRedirectToGestao(true);
+      setIsModalOpen(false);
     } else {
-      setMessage({ type: "error", text: "Senha incorreta! Acesso negado." });
-    }
-    setShowModal(false);
-    setSenha("");
-  };
-
-  // Função para fazer a chamada ao backend
-  const fetchBackendData = async () => {
-    try {
-      const response = await fetch('https://checklist-veiculos.onrender.com/checklist/listarchecklist');
-      const data = await response.json();
-      console.log('Dados do backend:', data);
-      // Aqui você pode atualizar o estado ou fazer outras operações com os dados recebidos
-    } catch (error) {
-      console.error('Erro ao buscar dados do backend:', error);
+      setMessage("Senha incorreta!");
+      setTimeout(() => setMessage(""), 3000);
     }
   };
 
-  // Configura o intervalo para chamar a função fetchBackendData a cada minuto
+  // Redireciona se a senha estiver correta
   useEffect(() => {
-    const intervalId = setInterval(fetchBackendData, 180000); // 180000 ms = 3 minuto
+    if (redirectToGestao) {
+      window.location.href = "/gestao";
+    }
+  }, [redirectToGestao]);
 
-    // Limpa o intervalo quando o componente é desmontado
-    return () => clearInterval(intervalId);
+  // Função para buscar dados do backend a cada segundos
+const fetchBackendData = async () => {
+  try {
+    const response = await fetch("https://checklist-veiculos.onrender.com/checklist/listarchecklist");
+    const data = await response.json();
+    console.log("Dados do backend:", data); // Removi a aspa dupla extra aqui
+  } catch (error) {
+    console.error("Erro ao buscar dados do backend:", error);
+  }
+};
+
+  useEffect(() => {
+    fetchBackendData();
+    const intervalId = setInterval(fetchBackendData, 15000);
+
+    return () => clearInterval(intervalId); 
   }, []);
 
   return (
     <div className="container-home-ckl">
       <Header />
 
-      {message.text && <p className={`message ${message.type}`}>{message.text}</p>}
+      {message && <p className="message error">{message}</p>}
 
       <nav className="menu-home-ckl">
         <a href="/checklist">
@@ -64,16 +74,11 @@ function Home() {
           <FaHistory className="icon-home-ckl" />
           Histórico
         </a>
- 
-        <button className="btn-gestao-ckl" onClick={() => verificarSenha()}>
-          <SiAwssecretsmanager className="icon-home-ckl" />
-          Gestão
-        </button>
 
-        {/* <a href="/dashboard">
-          <GrDocumentPerformance className="icon-home" />
-          Frase do dia
-        </a> */}
+        <a href="#" onClick={handleGestaoClick} className="btn-gestao-ckl">
+          <SiAwssecretsmanager className="icon-home-ckl"/>
+          Gestao
+        </a>
 
         <a href="/importante">
           <FaInfoCircle className="icon-home-ckl" />
@@ -81,21 +86,33 @@ function Home() {
         </a>
       </nav>
 
-      {showModal && (
-        <div className="modal-ckl">
-          <div className="modal-content-ckl">
-            <h3>Digite a senha para acessar</h3>
+      {/* Modal de senha */}
+      <Modal
+        isOpen={isModalOpen}
+        onRequestClose={() => setIsModalOpen(false)}
+        contentLabel="Modal de Senha"
+        className="modal"
+        overlayClassName="modal-overlay"
+      >
+        <div className="modal-content">
+          <h2>Acesso à Gestão</h2>
+          <p>Por favor, insira a senha para acessar a área de gestão:</p>
+          
+          <form onSubmit={handlePasswordSubmit}>
             <input
               type="password"
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-              placeholder="Digite sua senha"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Digite a senha"
+              required
             />
-            <button onClick={handleConfirmSenha}>Confirmar</button>
-            <button onClick={() => setShowModal(false)}>Cancelar</button>
-          </div>
+            <div className="modal-buttons">
+              <button type="submit">Acessar</button>
+              <button type="button" onClick={() => setIsModalOpen(false)}>Cancelar</button>
+            </div>
+          </form>
         </div>
-      )}
+      </Modal>
 
       <footer className="footer-container-ckl">
         <div className="footer-content-ckl">
@@ -103,17 +120,15 @@ function Home() {
           <p className="footer-description-ckl">A solução ideal para o controle de veículos</p>
 
           <div className="social-icons-ckl">
-            <a href="#" className="social-icon instagram">
+            <a href="#" className="social-icon instagram" target="_blank" rel="noopener noreferrer">
               <FaInstagram size={24} />
             </a>
-            <a href="#" className="social-icon whatsapp">
+            <a href="#" className="social-icon whatsapp" target="_blank" rel="noopener noreferrer">
               <FaWhatsapp size={24} />
             </a>
           </div>
 
-          <p className="footer-rights-ckl">
-            © {new Date().getFullYear()} Gerosoft - Todos os direitos reservados.
-          </p>
+          <p className="footer-rights-ckl">© {new Date().getFullYear()} Gerosoft - Todos os direitos reservados.</p>
         </div>
       </footer>
     </div>

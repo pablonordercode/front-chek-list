@@ -37,7 +37,7 @@ function RotesApp() {
           <Route path="/dashboard" element={<Dashboard/> }/>
           <Route path='/cadastrar' element={<CadastrarUser/>}/>
           <Route path='/gestaodemotorista' element={<GestaoDeMotorista/>}/>
-          <Route path='/gestao' element={<Gestao/>}/>
+          <Route path="/gestao" element={<Gestao/>}/>
           <Route path='/histgestao' element={<HistoricoParaGestao/>}/>
     
 
