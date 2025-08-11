@@ -1,0 +1,139 @@
+
+/* Fundo geral */
+.pagina-inici-container {
+  min-height: 100vh;
+      background: url("../../public/wallpaperFundo.png") no-repeat center center/cover;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f8fafc;
+  padding: 20px;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out;
+  
+}
+
+/* Títulos */
+.containerDoH2 {
+  margin-bottom: 5px;
+}
+.titulo-1-h2 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #e2e8f0;
+  letter-spacing: 1px;
+}
+
+.containerDoH1 {
+  margin-bottom: 20px;
+  
+}
+.titulo-2-h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #facc15;
+  text-shadow: 0px 0px 10px rgba(250, 204, 21, 0.6);
+}
+
+/* Botões */
+.container01-links {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn01, .btn02 {
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.btn01 {
+  background: #facc15;
+  color: #000;
+}
+.btn01:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(250, 204, 21, 0.4);
+}
+
+.btn02 {
+  background: transparent;
+  border: 2px solid #facc15;
+  color: #facc15;
+}
+.btn02:hover {
+  background: #facc15;
+  color: #000;
+  box-shadow: 0 5px 15px rgba(250, 204, 21, 0.4);
+}
+
+/* Parágrafo principal */
+.paragraf {
+  max-width: 500px;
+  margin-bottom: 30px;
+}
+.para01 {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+/* Cards */
+.cards-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 800px;
+}
+
+.card {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid #334155;
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f1f5f9;
+  transition: transform 0.3s, box-shadow 0.3s;
+  margin-left: -20px;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 25px rgba(250, 204, 21, 0.2);
+}
+
+/* Animação */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .titulo-2-h1 {
+    font-size: 2rem;
+  }
+  .card {
+    width: 100%;
+  }
+}

@@ -1,0 +1,157 @@
+/* Layout principal */
+.container-princi {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 25px;
+  background: linear-gradient(135deg, #1f2937, #111827);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Título */
+.container h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #facc15;
+}
+
+/* Botão voltar */
+.botao-a-home {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #facc15;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.botao-a-home:hover {
+  color: #fde68a;
+}
+
+/* Mensagens de status */
+.message {
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  animation: fadeIn 0.4s ease-in;
+}
+.message.success {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+  border: 1px solid #10b981;
+}
+.message.error {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid #ef4444;
+}
+
+/* Formulário */
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+form input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+form input:focus {
+  border-color: #facc15;
+}
+form button {
+  padding: 12px 20px;
+  background: #facc15;
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+form button:hover {
+  background: #fde68a;
+  transform: scale(1.05);
+}
+
+/* Lista de motoristas */
+ul {
+  list-style: none;
+  padding: 0;
+}
+ul li {
+  background: #111827;
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #374151;
+  transition: transform 0.2s;
+}
+ul li:hover {
+  transform: translateX(4px);
+}
+
+/* Botões de ação */
+ul li button {
+  margin-left: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+ul li button:first-of-type {
+  background: #3b82f6;
+  color: #fff;
+}
+ul li button:first-of-type:hover {
+  background: #60a5fa;
+}
+ul li .bt-exclu {
+  background: #ef4444;
+  color: #fff;
+}
+ul li .bt-exclu:hover {
+  background: #f87171;
+}
+
+/* Botão voltar home */
+.container > button {
+  display: block;
+  margin: 25px auto 0;
+  background: transparent;
+  border: 2px solid #facc15;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: #facc15;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.container > button:hover {
+  background: #facc15;
+  color: #000;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

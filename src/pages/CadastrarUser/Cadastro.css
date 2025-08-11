@@ -1,0 +1,130 @@
+
+
+/* Fundo geral */
+.container-05 {
+    background: url("../../public/wallpaperCadastroUser.jpg") no-repeat center center/cover;
+  min-height: 86vh;
+  width: 375px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1f2937, #111827);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Caixa principal */
+.contain-principal-cad {
+  background: rgba(17, 24, 39, 0.95);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  max-width: 420px;
+  width: 100%;
+  color: #fff;
+  animation: fadeIn 0.4s ease-in-out;
+  border: 1px solid #374151;
+}
+
+/* Título */
+.div-do-h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.cadastrar-usuario {
+  font-size: 1.8rem;
+  color: #facc15;
+  font-weight: bold;
+}
+
+/* Mensagens de erro/sucesso */
+.msg-usuario {
+  margin-bottom: 15px;
+}
+.error-message-cad, .success-message-cad {
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  animation: fadeIn 0.3s ease-in;
+}
+.error-message-cad {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid #ef4444;
+}
+.success-message-cad {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+  border: 1px solid #10b981;
+}
+
+/* Inputs */
+.inputs-cad {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.inputs-cad input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.inputs-cad input:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.6);
+}
+
+/* Botão cadastrar */
+.botao-cadastrar-user {
+  width: 100%;
+  padding: 12px;
+  background: #facc15;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+.botao-cadastrar-user:hover {
+  background: #fde68a;
+  transform: translateY(-2px);
+}
+
+/* Link voltar */
+.voltar {
+  margin-top: 15px;
+  text-align: center;
+}
+.voltar a {
+  color: #facc15;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.voltar a:hover {
+  color: #fde68a;
+}
+
+/* Animação */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .contain-principal-cad {
+    padding: 25px;
+  }
+  .cadastrar-usuario {
+    font-size: 1.5rem;
+  }
+}

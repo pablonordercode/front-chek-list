@@ -1,0 +1,260 @@
+/* Home.css - Mobile first (100% voltado para celular) */
+
+/* Variáveis de cores e medidas */
+:root{
+  --bg: #0f1724;            /* fundo escuro */
+  --card: #0b1220;          /* cards / nav */
+  --accent: #00b894;        /* cor principal (verde) */
+  --accent-2: #06b6d4;      /* secundária (azul) */
+  --muted: #94a3b8;         /* texto secundário */
+  --danger: #ff6b6b;
+  --glass: rgba(255,255,255,0.03);
+  --radius: 14px;
+  --gap: 12px;
+  --touch: 52px;            /* altura mínima de botões */
+  --max-width: 480px;
+  --safe-top: env(safe-area-inset-top);
+}
+
+/* reset simples */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: Inter, Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg), #06121b 120%);
+  color: #e6eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  justify-content:center;
+  padding-top: var(--safe-top);
+}
+
+/* limitador central (opcional para telas grandes) */
+.container-home-ckl{
+  width:100%;
+  max-width: var(--max-width);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding:16px;
+}
+
+/* Header já separado (componente) - garante espaço */
+.container-home-ckl > header,
+.container-home-ckl > .header{
+  margin-bottom: 4px;
+}
+
+/* mensagens temporárias */
+.message{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  font-weight:600;
+  text-align:center;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+  backdrop-filter: blur(6px);
+  margin-top:4px;
+}
+.message.success{ background: linear-gradient(90deg, rgba(0,184,148,0.12), rgba(6,182,212,0.06)); color: #a7f3d0; border:1px solid rgba(0,184,148,0.18) }
+.message.error{ background: rgba(255,107,107,0.06); color: #ffd6d6; border:1px solid rgba(255,107,107,0.12) }
+
+/* Menu principal - estilo tipo cards grandes para toque com o dedo */
+.menu-home-ckl{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  align-items:stretch;
+  margin-top:6px;
+}
+
+/* Links e botões do menu (shared) */
+.menu-home-ckl a,
+.menu-home-ckl button{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  min-height: calc(var(--touch));
+  border-radius:12px;
+  text-decoration:none;
+  color:inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 8px 18px rgba(2,6,23,0.5);
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  justify-content:flex-start;
+}
+.menu-home-ckl a:active,
+.menu-home-ckl button:active{ transform: translateY(1px) }
+
+/* ícone no menu */
+.icon-home-ckl{
+  flex-shrink:0;
+  width:36px;
+  height:36px;
+  padding:6px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background: var(--glass);
+  color: var(--accent);
+  font-size:18px;
+  box-shadow: inset 0 -2px 6px rgba(0,0,0,0.25);
+}
+
+/* botão específico de gestão com destaque */
+.btn-gestao-ckl{
+  background: linear-gradient(90deg, rgba(0,184,148,0.14), rgba(6,182,212,0.06));
+  border: 1px solid rgba(0,184,148,0.18);
+  color: #dbfff2;
+}
+
+/* quando precisar do item ocupando toda a largura (ex: criar checklist) */
+.menu-home-ckl .full{
+  grid-column: 1 / -1;
+}
+
+/* Modal (senha) - overlay */
+.modal-ckl{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(0deg, rgba(2,6,23,0.6), rgba(2,6,23,0.75));
+  padding:24px;
+}
+
+/* conteúdo do modal */
+.modal-content-ckl{
+  width:100%;
+  max-width:420px;
+  background: linear-gradient(180deg, #071826, #08121a);
+  border-radius:16px;
+  padding:18px;
+  box-shadow: 0 20px 40px rgba(2,6,23,0.7);
+  border: 1px solid rgba(255,255,255,0.03);
+  text-align:center;
+}
+.modal-content-ckl h3{
+  margin:0 0 10px 0;
+  font-size:18px;
+  color:#e6f7f0;
+}
+.modal-content-ckl input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.02);
+  color: #e9f7f4;
+  margin-bottom:12px;
+  font-size:16px;
+  outline:none;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.45);
+}
+.modal-content-ckl input::placeholder{ color: #7e98a8 }
+.modal-content-ckl button{
+  width:48%;
+  min-height:44px;
+  margin:4px 1%;
+  border-radius:10px;
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+}
+.modal-content-ckl button:first-of-type{
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color:#042025;
+}
+.modal-content-ckl button:last-of-type{
+  background: transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--muted);
+}
+
+/* Footer estilizado para mobile */
+.footer-container-ckl{
+  margin-top:auto;
+  padding:14px;
+  border-radius:14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 8px 24px rgba(2,6,23,0.55);
+}
+.footer-content-ckl{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+  text-align:center;
+}
+.footer-title-ckl{
+  margin:0;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:0.2px;
+  color:#e6fff6;
+}
+.footer-description-ckl{
+  margin:0;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ícones sociais */
+.social-icons-ckl{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  margin-top:4px;
+}
+.social-icon{
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,0.03);
+  background: rgba(255,255,255,0.015);
+  box-shadow: 0 6px 14px rgba(2,6,23,0.5);
+}
+.social-icon.instagram{ color:#f77737; } /* simples hint */
+.social-icon.whatsapp{ color:#25d366; }
+
+.footer-rights-ckl{
+  margin:0;
+  font-size:12px;
+  color: #7f97a8;
+}
+
+/* Accessibility helpers */
+.visually-hidden{
+  position:absolute !important;
+  height:1px; width:1px;
+  overflow:hidden;
+  clip:rect(1px,1px,1px,1px);
+  white-space:nowrap;
+}
+
+/* Pequenas melhorias para telas maiores (tablet/desktop) */
+@media (min-width: 520px){
+  .menu-home-ckl{
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .container-home-ckl{
+    padding:20px;
+  }
+}

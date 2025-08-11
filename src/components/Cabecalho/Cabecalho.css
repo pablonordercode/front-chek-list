@@ -1,0 +1,35 @@
+/* Cabecalho.css - compatível com o visual do app */
+
+/* container principal do cabeçalho */
+.cabecalho-cbc-01 {
+  width: 100%;
+  background: linear-gradient(90deg, rgba(0,184,148,0.14), rgba(6,182,212,0.08));
+  border-bottom: 1px solid rgba(0,184,148,0.18);
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(2,6,23,0.4);
+}
+
+/* imagem da logo */
+.cabecalho-logo-cbc-01 {
+  max-width: 160px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ajuste para telas muito pequenas */
+@media (max-width: 360px) {
+  .cabecalho-logo-cbc-01 {
+    max-width: 130px;
+  }
+}
+
+/* para telas maiores, aumenta a logo */
+@media (min-width: 480px) {
+  .cabecalho-logo-cbc-01 {
+    max-width: 180px;
+  }
+}
